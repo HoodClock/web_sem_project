@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Online Courses Platform</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-graduation-cap"></i> LearnHub
+            </a>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('courses')">Courses</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" class="btn" onclick="showPage('courses')">Explore Courses</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container hero-content">
+                    <h1>Learn from the best experts in the industry</h1>
+                    <p>Join thousands of students learning with our platform. Master new skills with our curated courses and advance your career.</p>
+                    <a href="#" class="btn ripple" onclick="showPage('courses')">Start Learning</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Online Learning">
+                </div>
+                <div class="floating-shapes">
+                    <div class="shape"></div>
+                    <div class="shape"></div>
+                    <div class="shape"></div>
+                    <div class="shape"></div>
+                </div>
+            </section>
+
+            <!-- Featured Courses Section -->
+            <section class="container" style="padding: 100px 0;">
+                <div class="section-title">
+                    <h2>Popular Courses</h2>
+                    <p>Discover our most popular courses among students</p>
+                </div>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-img">
+                            <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Web Development">
+                        </div>
+                        <div class="course-content">
+                            <h3>Complete Web Development</h3>
+                            <p>Master HTML, CSS, JavaScript, React, Node.js, and more!</p>
+                            <div class="course-meta">
+                                <span class="course-price">$89.99</span>
+                                <a href="#" class="btn" onclick="showCourseDetail(0)">View Course</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">
+                            <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="App Development">
+                        </div>
+                        <div class="course-content">
+                            <h3>iOS & Android App Development</h3>
+                            <p>Build native and cross-platform mobile applications</p>
+                            <div class="course-meta">
+                                <span class="course-price">$94.99</span>
+                                <a href="#" class="btn" onclick="showCourseDetail(1)">View Course</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">
+                            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1168&q=80" alt="Data Science">
+                        </div>
+                        <div class="course-content">
+                            <h3>Data Science & Machine Learning</h3>
+                            <p>Learn Python, Pandas, NumPy, Matplotlib, and Scikit-learn</p>
+                            <div class="course-meta">
+                                <span class="course-price">$99.99</span>
+                                <a href="#" class="btn" onclick="showCourseDetail(2)">View Course</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Courses Page -->
+        <div id="courses" class="page">
+            <section class="container" style="padding: 100px 0;">
+                <div class="section-title">
+                    <h2>Our Courses</h2>
+                    <p>Browse our extensive catalog of courses</p>
+                </div>
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="web">Web Development</button>
+                    <button class="category-btn" data-category="app">App Development</button>
+                    <button class="category-btn" data-category="ai">AI & Data Science</button>
+                    <button class="category-btn" data-category="cyber">Cybersecurity</button>
+                    <button class="category-btn" data-category="design">Design</button>
+                    <button class="category-btn" data-category="trading">Trading</button>
+                    <button class="category-btn" data-category="crypto">Crypto</button>
+                    <button class="category-btn" data-category="business">Business</button>
+                </div>
+                <div class="courses-grid" id="courses-container">
+                    <!-- Courses will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Course Detail Page -->
+        <div id="course-detail" class="page">
+            <section class="container" style="padding: 100px 0;">
+                <div class="section-title">
+                    <h2 id="course-title">Complete Web Development Bootcamp</h2>
+                    <p id="course-subtitle">Master HTML, CSS, JavaScript, React, Node.js, and more!</p>
+                </div>
+                <div class="course-details">
+                    <div class="course-main">
+                        <div class="course-hero">
+                            <img id="course-detail-img" src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Web Development" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                            <p id="course-description">This comprehensive course will take you from zero to hero in web development. Learn the fundamentals of HTML, CSS, and JavaScript, then advance to modern frameworks like React and Node.js.</p>
+                            <div class="progress-container">
+                                <h3>Course Progress</h3>
+                                <div class="progress-bar">
+                                    <div class="progress" id="course-progress" style="width: 65%;"></div>
+                                </div>
+                                <p>65% Complete</p>
+                            </div>
+                        </div>
+                        <div class="modules-list">
+                            <h3>Course Modules</h3>
+                            <div class="module-item">
+                                <h4>HTML & CSS Fundamentals</h4>
+                                <p>Learn the building blocks of web development</p>
+                            </div>
+                            <div class="module-item">
+                                <h4>JavaScript Programming</h4>
+                                <p>Add interactivity to your websites</p>
+                            </div>
+                            <div class="module-item">
+                                <h4>Responsive Web Design</h4>
+                                <p>Create websites that work on all devices</p>
+                            </div>
+                            <div class="module-item">
+                                <h4>React.js Framework</h4>
+                                <p>Build modern user interfaces</p>
+                            </div>
+                            <div class="module-item">
+                                <h4>Node.js & Express</h4>
+                                <p>Develop server-side applications</p>
+                            </div>
+                            <div class="module-item">
+                                <h4>Database Integration</h4>
+                                <p>Connect your applications to databases</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-sidebar">
+                        <div class="instructor-card">
+                            <img id="instructor-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="Instructor" class="instructor-img">
+                            <h3 id="instructor-name">Alex Johnson</h3>
+                            <p id="instructor-title">Senior Web Developer</p>
+                            <p id="instructor-exp">With over 10 years of experience in the industry</p>
+                        </div>
+                        <div class="enroll-card">
+                            <h3>Enroll in this Course</h3>
+                            <div class="price" id="course-price">$89.99</div>
+                            <p>Lifetime access</p>
+                            <p>Certificate of completion</p>
+                            <p>30-day money-back guarantee</p>
+                            <a href="#" class="btn" style="width: 100%; margin-top: 20px;">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <section class="container" style="padding: 100px 0;">
+                <div class="section-title">
+                    <h2>About LearnHub</h2>
+                    <p>We're on a mission to make quality education accessible to everyone</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="Team Member">
+                        </div>
+                        <div class="team-info">
+                            <h3>Alex Johnson</h3>
+                            <p>Founder & CEO</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1076&q=80" alt="Team Member">
+                        </div>
+                        <div class="team-info">
+                            <h3>Sarah Williams</h3>
+                            <p>Head of Instruction</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Team Member">
+                        </div>
+                        <div class="team-info">
+                            <h3>Michael Chen</h3>
+                            <p>Lead Developer</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=761&q=80" alt="Team Member">
+                        </div>
+                        <div class="team-info">
+                            <h3>Emily Rodriguez</h3>
+                            <p>Content Strategist</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-medium"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <section class="container" style="padding: 100px 0;">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our team for any questions</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                            <p>123 Education Street, Tech City, TC 10101</p>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-phone"></i> Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-envelope"></i> Email</h3>
+                            <p>info@learnhub.com</p>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="fas fa-clock"></i> Hours</h3>
+                            <p>Monday - Friday: 9AM - 5PM</p>
+                            <p>Weekend: 10AM - 3PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name">
+                                <div class="error" id="nameError">Please enter your name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="Your Email">
+                                <div class="error" id="emailError">Please enter a valid email</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" placeholder="Your Message"></textarea>
+                                <div class="error" id="messageError">Please enter your message</div>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>LearnHub</h3>
+                    <p>Quality online courses for everyone. Expand your skills with expert instructors.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('courses')">Courses</a></li>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">App Development</a></li>
+                        <li><a href="#">Data Science</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 LearnHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
